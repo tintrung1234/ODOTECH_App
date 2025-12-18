@@ -36,7 +36,7 @@ class HomePage extends StatelessWidget {
             badge: 2,
             leaveDays: 2,
             content:
-                "Xin nghỉ phép 2 ngày (18/12 - 19/12) do việc gia đình. Mong được phê duyệt.",
+                "Xin nghỉ phép 2 ngày (18/12 - 19/12) do việc gia đình. Mong được phê duyệt. Mong được phê duyệt. Mong được phê duyệt. Mong được phê duyệt. Mong được phê duyệt.",
             onTap: () {
               // Bấm card -> mở trang chi tiết đơn
               Navigator.of(context).push(
@@ -174,13 +174,23 @@ class OrderCard extends StatelessWidget {
                 style: TextStyle(fontWeight: FontWeight.w600),
               ),
 
-              const SizedBox(height: 4),
+              const SizedBox(height: 2),
 
               Text(
                 content,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
                 style: const TextStyle(color: Colors.grey),
+              ),
+
+              const SizedBox(height: 10),
+
+              Text(
+                "Số ngày nghỉ: $leaveDays ngày",
+                style: const TextStyle(
+                  fontWeight: FontWeight.w600,
+                  color: Color(0xFF00A6A0),
+                ),
               ),
 
               const SizedBox(height: 10),

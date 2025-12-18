@@ -28,14 +28,16 @@ class _LoginPageState extends State<LoginPage> {
           Container(
             height: MediaQuery.of(context).size.height * 0.45,
             decoration: const BoxDecoration(
-              gradient: LinearGradient(
-                colors: [Color(0xFF00B3A4), Color(0xFF007E7A)],
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
+              image: DecorationImage(
+                image: AssetImage('assets/images/background.png'),
+                fit: BoxFit.cover,
               ),
             ),
             child: Center(
-              child: Image.asset('assets/images/logo.png', height: 80),
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(0, 0, 0, 30),
+                child: Image.asset('assets/images/logo.png', height: 80),
+              ),
             ),
           ),
 
@@ -78,6 +80,14 @@ class _LoginPageState extends State<LoginPage> {
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(8),
                         ),
+
+                        focusedBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(10),
+                          borderSide: const BorderSide(
+                            color: Color(0xFF00A6A0),
+                            width: 2,
+                          ),
+                        ),
                       ),
                     ),
 
@@ -106,6 +116,13 @@ class _LoginPageState extends State<LoginPage> {
                         ),
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(8),
+                        ),
+                        focusedBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(10),
+                          borderSide: const BorderSide(
+                            color: Color(0xFF00A6A0),
+                            width: 2,
+                          ),
                         ),
                       ),
                     ),
