@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 
+// Trang Chi tiết đơn xin nghỉ.
+// Hiển thị đầy đủ nội dung + trạng thái, và demo hành động duyệt/không duyệt + phản hồi.
+
 // Widget hiển thị 1 phản hồi demo (avatar + tên + thời gian + nội dung).
 class _DemoFeedbackItem extends StatelessWidget {
   final String name;

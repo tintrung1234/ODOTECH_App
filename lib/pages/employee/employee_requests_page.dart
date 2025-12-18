@@ -3,6 +3,10 @@ import 'package:flutter/material.dart';
 import '../home/order_detail_page.dart';
 import 'employee_models.dart';
 
+// Trang danh sách đơn theo từng nhân viên.
+// - Đơn chưa xử lý: pending
+// - Đơn đã xử lý: approved + deny
+// Bấm vào một đơn sẽ mở trang Chi tiết đơn.
 class EmployeeRequestsPage extends StatelessWidget {
   final Employee employee;
 
@@ -10,6 +14,7 @@ class EmployeeRequestsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Phân loại đơn theo trạng thái.
     final List<LeaveRequest> pending = employee.requests
         .where((r) => r.status == LeaveRequestStatus.pending)
         .toList();
@@ -32,12 +37,14 @@ class EmployeeRequestsPage extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          // Nhóm 1: Chưa xử lý.
           _Section(
             title: 'Đơn chưa xử lý',
             requests: pending,
             emptyText: 'Không có đơn chưa xử lý',
           ),
           const SizedBox(height: 16),
+          // Nhóm 2: Đã xử lý (chấp nhận + không chấp nhận).
           _Section(
             title: 'Đơn đã xử lý',
             requests: processed,
@@ -115,6 +122,7 @@ class _LeaveRequestCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Card đơn: hiển thị ngày + trạng thái + nội dung rút gọn + số ngày nghỉ.
     return Material(
       color: Colors.transparent,
       child: InkWell(

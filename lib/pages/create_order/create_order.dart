@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
+// Trang Soạn đơn xin nghỉ.
+// - Nhập nội dung
+// - Chọn khoảng ngày nghỉ (DateRangePicker)
+// - Hiển thị số ngày nghỉ và demo hành động "Gửi"
 class CreateOrderPage extends StatefulWidget {
   const CreateOrderPage({super.key});
 
@@ -9,19 +13,24 @@ class CreateOrderPage extends StatefulWidget {
 }
 
 class _CreateOrderPageState extends State<CreateOrderPage> {
+  // Nội dung đơn xin nghỉ.
   final TextEditingController _contentController = TextEditingController();
 
+  // Khoảng ngày nghỉ người dùng chọn.
   DateTimeRange? _selectedRange;
 
+  // Tổng số ngày nghỉ (tính cả ngày bắt đầu và kết thúc).
   int get totalDays {
     if (_selectedRange == null) return 0;
     return _selectedRange!.end.difference(_selectedRange!.start).inDays + 1;
   }
 
+  // Format ngày hiển thị theo dd/MM/yyyy.
   String formatDate(DateTime date) {
     return DateFormat('dd/MM/yyyy').format(date);
   }
 
+  // Mở DateRangePicker để chọn thời gian nghỉ.
   Future<void> _pickDateRange() async {
     final DateTimeRange? picked = await showDateRangePicker(
       context: context,
@@ -158,6 +167,7 @@ class _CreateOrderPageState extends State<CreateOrderPage> {
                   ),
                 ),
                 onPressed: () {
+                  // Validate tối thiểu: phải có nội dung và đã chọn ngày.
                   if (_selectedRange == null ||
                       _contentController.text.isEmpty) {
                     ScaffoldMessenger.of(context).showSnackBar(
@@ -168,6 +178,7 @@ class _CreateOrderPageState extends State<CreateOrderPage> {
                     return;
                   }
 
+                  // Demo: log ra console.
                   print("Nội dung: ${_contentController.text}");
                   print("Từ ngày: ${formatDate(_selectedRange!.start)}");
                   print("Đến ngày: ${formatDate(_selectedRange!.end)}");

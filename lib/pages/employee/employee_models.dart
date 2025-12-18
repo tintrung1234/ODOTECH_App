@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 
+// Model đơn xin nghỉ & nhân viên dùng cho các trang Nhân viên.
+// Hiện tại là demo in-memory (chưa nối API/DB).
 enum LeaveRequestStatus { pending, approved, deny }
 
+// Một đơn xin nghỉ.
 class LeaveRequest {
   final String date;
   final LeaveRequestStatus status;
@@ -23,10 +26,12 @@ class LeaveRequest {
     };
   }
 
+  // "Đã xử lý" = không còn ở trạng thái pending.
   bool get isProcessed {
     return status != LeaveRequestStatus.pending;
   }
 
+  // Màu hiển thị theo trạng thái.
   Color get statusColor {
     return switch (status) {
       LeaveRequestStatus.pending => Colors.orange,
@@ -36,6 +41,7 @@ class LeaveRequest {
   }
 }
 
+// Thông tin nhân viên.
 class Employee {
   final String name;
   final int remainingLeaveDays;

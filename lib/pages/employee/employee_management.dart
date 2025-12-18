@@ -3,6 +3,10 @@ import 'package:flutter/material.dart';
 import 'employee_models.dart';
 import 'employee_requests_page.dart';
 
+// Trang Quản lý nhân viên.
+// - Thêm nhân viên (tên + số ngày nghỉ còn lại)
+// - Xoá nhân viên
+// - Bấm vào card nhân viên -> xem danh sách đơn của nhân viên đó
 class EmployeeManagementPage extends StatefulWidget {
   const EmployeeManagementPage({super.key});
 
@@ -11,12 +15,15 @@ class EmployeeManagementPage extends StatefulWidget {
 }
 
 class _EmployeeManagementPageState extends State<EmployeeManagementPage> {
+  // Input thêm nhân viên.
   final TextEditingController _nameController = TextEditingController();
   final TextEditingController _remainingDaysController =
       TextEditingController();
 
+  // Danh sách nhân viên (demo in-memory).
   final List<Employee> _employees = <Employee>[];
 
+  // Tạo dữ liệu đơn demo cho mỗi nhân viên.
   List<LeaveRequest> _createDemoRequests(String employeeName) {
     return <LeaveRequest>[
       LeaveRequest(
@@ -42,6 +49,7 @@ class _EmployeeManagementPageState extends State<EmployeeManagementPage> {
   }
 
   void _addEmployee() {
+    // Validate + parse số ngày.
     final String name = _nameController.text.trim();
     final String remainingText = _remainingDaysController.text.trim();
     final int? remainingDays = int.tryParse(remainingText);
@@ -93,6 +101,7 @@ class _EmployeeManagementPageState extends State<EmployeeManagementPage> {
       backgroundColor: const Color(0xFFF5F5F5),
       body: Column(
         children: [
+          // Form thêm nhân viên.
           Padding(
             padding: const EdgeInsets.all(16),
             child: Column(
@@ -180,6 +189,7 @@ class _EmployeeManagementPageState extends State<EmployeeManagementPage> {
               ],
             ),
           ),
+          // Danh sách nhân viên.
           Expanded(
             child: _employees.isEmpty
                 ? const Center(
@@ -204,6 +214,7 @@ class _EmployeeManagementPageState extends State<EmployeeManagementPage> {
                           child: InkWell(
                             borderRadius: BorderRadius.circular(12),
                             onTap: () {
+                              // Mở trang danh sách đơn theo nhân viên.
                               Navigator.of(context).push(
                                 MaterialPageRoute(
                                   builder: (_) =>
@@ -252,6 +263,7 @@ class _EmployeeManagementPageState extends State<EmployeeManagementPage> {
                                     ),
                                   ),
                                   IconButton(
+                                    // Xoá nhân viên khỏi danh sách.
                                     onPressed: () => _deleteEmployee(index),
                                     icon: const Icon(Icons.delete_outline),
                                   ),
